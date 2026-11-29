@@ -1,1 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Responsive low-fidelity wireframe for the Medi.info medicine information portal.">
+  <title>Medi.info — page wireframe</title>
+  <style>
+    :root { --ink:#242424; --mid:#777; --line:#b9b9b9; --soft:#ededed; --paper:#f7f7f5; --white:#fff; --radius:6px; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.55 Arial, sans-serif; }
+    a { color:inherit; }
+    .frame { width:min(1180px, calc(100% - 48px)); margin:auto; }
+    .wire-tag { display:inline-block; padding:3px 7px; border:1px dashed var(--mid); color:#555; font-size:10px; letter-spacing:.09em; line-height:1.4; text-transform:uppercase; }
+    .eyebrow { margin:0 0 10px; color:#666; font-size:11px; font-weight:bold; letter-spacing:.13em; text-transform:uppercase; }
+    h1,h2,h3,p { margin-top:0; }
+    h1,h2 { font-family:Georgia,serif; font-weight:400; line-height:1.08; }
+    h1 { max-width:610px; margin-bottom:18px; font-size:clamp(42px,6vw,72px); }
+    h2 { margin-bottom:12px; font-size:clamp(34px,4vw,48px); }
+    h3 { margin-bottom:4px; font-size:18px; }
+    .top-note { padding:8px 0; border-bottom:1px solid var(--line); color:#555; font-size:11px; letter-spacing:.07em; text-align:center; }
+    header { background:var(--white); border-bottom:1px solid var(--line); }
+    .nav { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { min-width:190px; text-decoration:none; }
+    .brand strong { display:block; font-family:Georgia,serif; font-size:25px; font-weight:400; }
+    .brand small { color:#666; font-size:9px; letter-spacing:.14em; }
+    .nav-links { display:flex; align-items:center; gap:26px; }
+    .nav-links a { font-size:13px; text-decoration:none; }
+    .nav-actions { display:flex; gap:8px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 17px; border:1px solid var(--ink); border-radius:3px; background:transparent; color:var(--ink); font:inherit; font-size:13px; text-decoration:none; cursor:pointer; }
+    .button.dark { background:var(--ink); color:white; }
+    .button.small { min-height:34px; padding:0 12px; }
+    .hero { padding:72px 0 60px; }
+    .hero-grid { min-height:350px; display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:6%; }
+    .hero-copy p { max-width:510px; margin-bottom:25px; color:#555; font-size:17px; }
+    .hero-visual { min-height:315px; position:relative; display:grid; place-items:center; border:1px dashed var(--line); background:var(--soft); }
+    .hero-visual .placeholder { width:54%; aspect-ratio:1; display:grid; place-items:center; border:1px solid #999; border-radius:50%; background:#f8f8f8; color:#777; text-align:center; }
+    .hero-visual .caption { position:absolute; bottom:12px; left:14px; color:#666; font-size:10px; }
+    .benefits { padding:19px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:#f0f0f0; }
+    .benefit-row { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; text-align:center; }
+    .benefit-row span { font-size:12px; }
+    .section { padding:78px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:28px; }
+    .section-head p { max-width:480px; margin:0; color:#5f5f5f; }
+    .search-row { display:flex; gap:12px; margin-bottom:14px; }
+    .search { flex:1; min-height:48px; padding:0 15px; border:1px solid var(--line); border-radius:3px; background:white; color:#666; text-align:left; }
+    .filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:18px; }
+    .filter { padding:8px 13px; border:1px solid var(--line); border-radius:99px; background:white; color:#333; font-size:12px; }
+    .filter.active { background:#dedede; border-color:#777; }
+    .catalog-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:13px; color:#555; font-size:12px; }
+    .sort { padding:8px 11px; border:1px solid var(--line); background:white; font-size:12px; }
+    .products { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; }
+    .product { overflow:hidden; border:1px solid var(--line); border-radius:var(--radius); background:white; }
+    .product-image { height:170px; position:relative; display:grid; place-items:center; background:#ececea; border-bottom:1px solid var(--line); }
+    .product-image::before { content:""; width:62px; height:95px; border:1px solid #999; border-radius:10px 10px 7px 7px; background:linear-gradient(#dedede 0 25%,#f8f8f8 25%); }
+    .product-image.wide::before { width:94px; height:76px; border-radius:18px; }
+    .product-image.box::before { width:82px; height:98px; border-radius:2px; }
+    .product-image .wire-tag { position:absolute; top:10px; left:10px; }
+    .product-body { padding:14px; }
+    .category { margin:0 0 5px; color:#666; font-size:9px; font-weight:bold; letter-spacing:.1em; }
+    .product-body h3 { font-family:Georgia,serif; font-size:19px; font-weight:400; }
+    .product-body p { min-height:36px; margin:0 0 12px; color:#666; font-size:12px; }
+    .price-line { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:12px; }
+    .price-line small { color:#777; }
+    .product .button { width:100%; }
+    .disclaimer { margin:17px 0 0; padding:13px 15px; border:1px dashed var(--line); color:#555; font-size:11px; }
+    .detail-panel { display:grid; grid-template-columns:.72fr 1.28fr; gap:30px; padding:24px; border:1px solid var(--line); background:#fff; }
+    .detail-art { min-height:300px; display:grid; place-items:center; border:1px dashed var(--line); background:var(--soft); color:#666; text-align:center; }
+    .detail-copy h3 { margin:3px 0 7px; font:30px/1.1 Georgia,serif; }
+    .detail-copy .sub { color:#666; font-size:13px; }
+    .detail-facts { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:18px 0; }
+    .fact { padding:12px; border:1px solid var(--line); background:#f7f7f7; }
+    .fact strong { display:block; margin-bottom:4px; font-size:11px; }
+    .fact span { color:#666; font-size:11px; }
+    .source-link { color:#444; font-size:11px; }
+    .approach { background:#ececea; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .approach-grid { display:grid; grid-template-columns:.75fr 1.25fr; gap:8%; align-items:center; }
+    .approach-visual { min-height:285px; display:grid; place-items:center; border:1px dashed var(--line); background:#f7f7f7; color:#666; }
+    .approach-copy p { max-width:580px; color:#555; }
+    .care-card { display:grid; grid-template-columns:74px 1fr auto; align-items:center; gap:22px; padding:25px; border:1px solid var(--line); background:#f1f1f1; }
+    .care-icon { width:64px; height:64px; display:grid; place-items:center; border:1px solid #999; border-radius:50%; font-size:25px; }
+    .care-card h2 { max-width:570px; margin-bottom:10px; font-size:32px; }
+    .care-card p { max-width:650px; margin:0; color:#555; font-size:13px; }
+    .feedback { background:#ededeb; border-top:1px solid var(--line); }
+    .feedback-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:9%; }
+    .feedback-copy p { max-width:390px; color:#555; }
+    form { padding:22px; border:1px solid var(--line); background:white; }
+    label { display:block; margin:0 0 6px; font-size:12px; }
+    input,textarea { width:100%; margin:0 0 15px; padding:12px; border:1px solid var(--line); border-radius:2px; font:inherit; font-size:13px; }
+    textarea { min-height:105px; resize:vertical; }
+    form small { display:block; margin-top:10px; color:#666; font-size:10px; }
+    footer { padding:30px 0; background:#e3e3e1; }
+    .footer-row { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:20px; }
+    .footer-links a { font-size:12px; text-decoration:none; }
+    footer p { margin:8px 0 0; color:#666; font-size:10px; }
+    .to-top { font-size:11px; }
+    @media(max-width:900px) { .products { grid-template-columns:repeat(2,1fr); } .hero-grid { gap:4%; } .nav-links { gap:14px; } .brand { min-width:150px; } }
+    @media(max-width:640px) {
+      .frame { width:min(100% - 32px, 520px); }
+      .nav { min-height:65px; flex-wrap:wrap; gap:10px; padding:10px 0; }
+      .brand { min-width:0; margin-right:auto; }
+      .nav-links { order:3; width:100%; justify-content:space-between; gap:8px; padding:8px 0 2px; border-top:1px solid var(--soft); }
+      .nav-links a { font-size:11px; }
+      .nav-actions .button:first-child { display:none; }
+      .button { min-height:38px; padding:0 12px; font-size:12px; }
+      .hero { padding:45px 0 38px; }
+      .hero-grid { grid-template-columns:1fr; gap:28px; }
+      .hero-copy p { font-size:15px; }
+      .hero-visual { min-height:225px; }
+      .benefit-row { grid-template-columns:1fr; gap:8px; }
+      .section { padding:52px 0; }
+      .section-head { align-items:start; flex-direction:column; gap:6px; margin-bottom:20px; }
+      .search-row { flex-direction:column; }
+      .search-row .button { align-self:flex-start; }
+      .catalog-meta { align-items:start; gap:10px; }
+      .products { gap:9px; }
+      .product-image { height:130px; }
+      .product-body { padding:11px; }
+      .product-body h3 { font-size:16px; }
+      .product-body p { font-size:11px; }
+      .product .button { padding:0 5px; font-size:10px; }
+      .approach-grid, .feedback-grid { grid-template-columns:1fr; gap:24px; }
+      .detail-panel { grid-template-columns:1fr; gap:17px; padding:15px; }
+      .detail-art { min-height:180px; }
+      .detail-facts { gap:7px; }
+      .approach-visual { min-height:185px; }
+      .care-card { grid-template-columns:48px 1fr; gap:13px; padding:17px; }
+      .care-icon { width:46px; height:46px; font-size:20px; }
+      .care-card h2 { font-size:25px; }
+      .care-card .button { grid-column:1/-1; justify-self:start; }
+      form { padding:16px; }
+      .footer-row { align-items:start; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-note">LOW-FIDELITY PAGE WIREFRAME · RESPONSIVE DESKTOP + MOBILE</div>
+  <header id="home">
+    <nav class="nav frame" aria-label="Main navigation">
+      <a class="brand" href="#home"><strong>Medi.info</strong><small>EVERYDAY CARE</small></a>
+      <div class="nav-links"><a href="#home">Home</a><a href="#catalog">Medicines</a><a href="#about">Our approach</a><a href="#feedback">Feedback</a></div>
+      <div class="nav-actions"><a class="button small" href="#">Sign in</a><a class="button small dark" href="#catalog">Bag · 0</a></div>
+    </nav>
+  </header>
 
+  <main>
+    <section class="hero frame">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Care that feels a little clearer</p>
+          <h1>A little more care for everyday.</h1>
+          <p>Explore everyday medicines with friendly, plain-language information to help you feel more informed.</p>
+          <a class="button dark" href="#catalog">Explore the medicine shelf ↗</a>
+          <p style="margin:18px 0 0;font-size:11px">✳ Curious about a product? We’ve made the details easier to find.</p>
+        </div>
+        <div class="hero-visual" aria-label="Image placeholder"><span class="placeholder">HERO<br>ILLUSTRATION</span><span class="caption">[ Optional editorial image / illustration ]</span></div>
+      </div>
+    </section>
+
+    <div class="benefits"><div class="benefit-row frame"><span>✳ Thoughtfully organized</span><span>◉ Clear product details</span><span>♡ Your wellbeing comes first</span></div></div>
+
+    <section class="section frame" id="catalog">
+      <div class="section-head"><div><p class="eyebrow">The everyday edit</p><h2>A shelf for everyday care.</h2></div><p>Explore by name or category. Take your time, find your information.</p></div>
+      <div class="search-row"><button class="search" aria-label="Search medicines">⌕ &nbsp; Search a medicine or ingredient…</button><button class="button">Search</button></div>
+      <div class="filters" aria-label="Category filters"><button class="filter active">All essentials</button><button class="filter">Pain relief</button><button class="filter">Cold &amp; allergy</button><button class="filter">Vitamins</button></div>
+      <div class="catalog-meta"><span>10 essentials to explore</span><button class="sort">Sort: Featured ⌄</button></div>
+      <div class="products">
+        <article class="product"><div class="product-image"><span class="wire-tag">Pack image</span></div><div class="product-body"><p class="category">PAIN RELIEF</p><h3>Everyday Relief</h3><p>Paracetamol · 500 mg tablets</p><div class="price-line"><strong>₹8.50</strong><small>sample price · ★ 4.9</small></div><a class="button small" href="#">Read details</a></div></article>
+        <article class="product"><div class="product-image box"><span class="wire-tag">Pack image</span></div><div class="product-body"><p class="category">PAIN RELIEF</p><h3>Move Easy</h3><p>Ibuprofen · 200 mg tablets</p><div class="price-line"><strong>₹10.00</strong><small>sample price · ★ 4.8</small></div><a class="button small" href="#">Read details</a></div></article>
+        <article class="product"><div class="product-image"><span class="wire-tag">Pack image</span></div><div class="product-body"><p class="category">COLD &amp; ALLERGY</p><h3>Clear Season</h3><p>Cetirizine · 10 mg tablets</p><div class="price-line"><strong>₹12.00</strong><small>sample price · ★ 4.7</small></div><a class="button small" href="#">Read details</a></div></article>
+        <article class="product"><div class="product-image wide"><span class="wire-tag">Pack image</span></div><div class="product-body"><p class="category">COLD &amp; ALLERGY</p><h3>Gentle Saline Mist</h3><p>Saline · nasal spray</p><div class="price-line"><strong>₹9.50</strong><small>sample price · ★ 4.9</small></div><a class="button small" href="#">Read details</a></div></article>
+        <article class="product"><div class="product-image box"><span class="wire-tag">Pack image</span></div><div class="product-body"><p class="category">VITAMINS</p><h3>Bright Day</h3><p>Vitamin C · 500 mg</p><div class="price-line"><strong>₹14.00</strong><small>sample price · ★ 4.6</small></div><a class="button small" href="#">Read details</a></div></article>
+        <article class="product"><div class="product-image"><span class="wire-tag">Pack image</span></div><div class="product-body"><p class="category">VITAMINS</p><h3>Sunshine D</h3><p>Vitamin D3 · 1000 IU</p><div class="price-line"><strong>₹16.00</strong><small>sample price · ★ 4.8</small></div><a class="button small" href="#">Read details</a></div></article>
+        <article class="product"><div class="product-image box"><span class="wire-tag">Pack image</span></div><div class="product-body"><p class="category">PAIN RELIEF</p><h3>Paracetamol 650</h3><p>Paracetamol · 650 mg tablet</p><div class="price-line"><strong>₹4.00</strong><small>sample price · ★ 4.8</small></div><a class="button small" href="#">Read details</a></div></article>
+        <article class="product"><div class="product-image"><span class="wire-tag">Pack image</span></div><div class="product-body"><p class="category">PAIN RELIEF</p><h3>Dolo 650</h3><p>Paracetamol · 650 mg tablet</p><div class="price-line"><strong>₹5.00</strong><small>sample price · ★ 4.9</small></div><a class="button small" href="#">Read details</a></div></article>
+        <article class="product"><div class="product-image box"><span class="wire-tag">Check exact variant</span></div><div class="product-body"><p class="category">COLD &amp; ALLERGY</p><h3>Cold Act</h3><p>Cold/flu combination · check exact variant</p><div class="price-line"><strong>₹8.00</strong><small>sample price · ★ 4.6</small></div><a class="button small" href="#">Read details</a></div></article>
+        <article class="product"><div class="product-image"><span class="wire-tag">Pack image</span></div><div class="product-body"><p class="category">COLD &amp; ALLERGY</p><h3>Citrezen 10 mg</h3><p>Cetirizine · 10 mg tablet</p><div class="price-line"><strong>₹6.00</strong><small>sample price · ★ 4.7</small></div><a class="button small" href="#">Read details</a></div></article>
+      </div>
+      <p class="disclaimer">Product summaries are general information only. Read the package leaflet and ask a pharmacist or healthcare professional if you’re unsure.</p>
+    </section>
+
+    <section class="section frame" aria-label="Example product detail panel wireframe">
+      <div class="section-head"><div><p class="eyebrow">Product interaction · opened state</p><h2>Product detail panel.</h2></div><p>Selecting “Read details” opens a focused view with the information people need to review.</p></div>
+      <div class="detail-panel"><div class="detail-art">[ Product pack illustration ]<br><span class="wire-tag">Product image area</span></div><div class="detail-copy"><p class="eyebrow">PAIN RELIEF · SAMPLE LISTING</p><h3>Everyday Relief</h3><p class="sub">Paracetamol · 500 mg tablets · sample price ₹8.50</p><div class="detail-facts"><div class="fact"><strong>Active ingredient</strong><span>Ingredient and strength</span></div><div class="fact"><strong>General uses</strong><span>Plain language overview</span></div><div class="fact"><strong>Important cautions</strong><span>Key points to check</span></div><div class="fact"><strong>Possible side effects</strong><span>Common information</span></div></div><a class="source-link" href="#">Package leaflet / trusted source ↗</a><p class="disclaimer">General education only. Check the exact package and ask a pharmacist or healthcare professional for personal advice.</p></div></div>
+    </section>
+
+    <section class="section approach" id="about"><div class="approach-grid frame">
+      <div class="approach-visual">[ Illustration / brand story image ]</div>
+      <div class="approach-copy"><p class="eyebrow">The Medi.info approach · A note from us</p><h2>Less guesswork.<br>More feeling good.</h2><p>Choosing everyday care can feel like a lot. We bring useful details together in one calm place, so it’s easier to understand what a product is for and what to ask next.</p><p>Our demo catalog is a starting point for learning. A pharmacist or healthcare professional can help you decide what’s right for you.</p><a href="#feedback">Tell us what would help ↗</a></div>
+    </div></section>
+
+    <section class="section frame"><div class="care-card"><div class="care-icon">♡</div><div><p class="eyebrow">A gentle reminder</p><h2>Information is a starting point. Personal care is the next step.</h2><p>Medicines can affect people differently. For advice about symptoms, a health condition, or another medicine, speak with a pharmacist or healthcare professional.</p></div><a class="button" href="#catalog">Browse product details ↗</a></div></section>
+
+    <section class="section feedback" id="feedback"><div class="feedback-grid frame">
+      <div class="feedback-copy"><p class="eyebrow">Your voice helps us grow</p><h2>A little note goes a long way.</h2><p>Questions, ideas, a detail you wish was clearer? We’re all ears.</p><p>✉ &nbsp; With care,<br>&nbsp;&nbsp;&nbsp;&nbsp; the Medi.info team</p></div>
+      <form><label for="email">Your email</label><input id="email" type="email" placeholder="you@example.com"><label for="message">What’s on your mind?</label><textarea id="message" placeholder="Share a thought or idea…"></textarea><button class="button dark" type="button">Send your note ↗</button><small>Presentation demo only. This form does not send or store your message.</small></form>
+    </div></section>
+  </main>
+  <footer><div class="footer-row frame"><div><a class="brand" href="#home"><strong>Medi.info</strong><small>EVERYDAY CARE</small></a><p>A little more clarity for your everyday care.</p></div><div class="footer-links"><a href="#catalog">Medicines</a><a href="#about">Our approach</a><a href="#feedback">Feedback</a><a class="to-top" href="#home">Back to top ↑</a></div></div><div class="frame" style="margin-top:22px;padding-top:12px;border-top:1px solid #bbb;color:#666;font-size:10px">© 2025 MEDI.INFO · PRESENTATION DEMO · NO REAL SALES</div></footer>
+</body>
+</html>
